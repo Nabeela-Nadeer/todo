@@ -1,0 +1,42 @@
+{% extends 'task/base.html' %}
+{% block title %}Tasks{% endblock %}
+{% block content %}
+  <h1>Tasks</h1>
+
+  <form method="get" style="margin-bottom: 10px;">
+    <select name="category">
+      <option value="">All categories</option>
+      {% for cat in categories %}
+        <option value="{{ cat.id }}" {% if selected_category == cat.id %}selected{% endif %}>{{ cat.name }}</option>
+      {% endfor %}
+    </select>
+
+    <select name="status">
+      <option value="">All</option>
+      <option value="pending" {% if status == 'pending' %}selected{% endif %}>Pending</option>
+      <option value="completed" {% if status == 'completed' %}selected{% endif %}>Completed</option>
+    </select>
+
+    <button type="submit">Filter</button>
+    <a href="{% url 'task_list' %}">Reset</a>
+  </form>
+
+  {% for task in tasks %}
+    <div style="padding:8px;border-bottom:1px solid #ccc;">
+      <strong>{{ task.title }}</strong>
+      <small>({{ task.category.name }})</small>
+      <div {% if task.completed %}style="text-decoration:line-through;color:#777"{% endif %}>
+        {{ task.description|linebreaksbr }}
+      </div>
+      <div>
+        <small>Due: {{ task.due_date|default:"—" }} | Created: {{ task.created_at|date:"Y-m-d H:i" }}</small>
+      </div>
+      <div>
+        <a href="{% url 'edit_task' task.pk %}">Edit</a> |
+        <a href="{% url 'delete_task' task.pk %}">Delete</a>
+      </div>
+    </div>
+  {% empty %}
+    <p>No tasks yet. <a href="{% url 'add_task' %}">Add one</a>.</p>
+  {% endfor %}
+{% endblock %}

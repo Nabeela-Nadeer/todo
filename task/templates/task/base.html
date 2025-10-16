@@ -1,0 +1,13 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>{% block title %}To-Do{% endblock %}</title></head>
+<body>
+  <nav>
+    <a href="{% url 'task_list' %}">Home</a>
+    <a href="{% url 'add_task' %}">Add Task</a>
+    <a href="/admin/">Admin</a>
+  </nav>
+  <hr>
+  {% block content %}{% endblock %}
+</body>
+</html>
